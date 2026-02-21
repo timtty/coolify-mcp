@@ -717,6 +717,13 @@ export class CoolifyMcpServer extends McpServer {
           .string()
           .optional()
           .describe('Raw docker-compose YAML for custom services (auto base64-encoded)'),
+        urls: z
+          .array(z.object({ name: z.string(), url: z.string() }))
+          .optional()
+          .describe(
+            'Set domains for service components. Each entry maps a component name (as defined in docker-compose, e.g. "mattermost", "wordpress") to its full URL (e.g. "https://chat.example.com"). Use action=update with uuid and urls to update a service domain.',
+          ),
+        force_domain_override: z.boolean().optional(),
         delete_volumes: z.boolean().optional(),
       },
       async (args) => {

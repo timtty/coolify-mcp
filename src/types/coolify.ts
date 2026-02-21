@@ -770,10 +770,17 @@ export interface CreateServiceRequest {
  *   - Replace $ with $$ in the hash
  *   - Disable label escaping in Coolify UI (manual step!)
  */
+export interface ServiceUrlEntry {
+  name: string; // Service component name as defined in docker-compose (e.g. "mattermost", "wordpress", "app")
+  url: string; // Full URL including scheme (e.g. "https://chat.example.com")
+}
+
 export interface UpdateServiceRequest {
   name?: string;
   description?: string;
   docker_compose_raw?: string; // Raw or base64 docker-compose YAML (auto-encoded by client)
+  urls?: ServiceUrlEntry[]; // Set domains for service components. Each entry maps a component name to its URL.
+  force_domain_override?: boolean;
 }
 
 export interface ServiceCreateResponse {
