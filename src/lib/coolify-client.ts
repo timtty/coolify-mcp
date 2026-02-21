@@ -649,9 +649,14 @@ export class CoolifyClient {
   }
 
   async updateApplication(uuid: string, data: UpdateApplicationRequest): Promise<Application> {
-    const payload = { ...data };
+    const payload: Record<string, unknown> = { ...data };
     if (payload.docker_compose_raw) {
-      payload.docker_compose_raw = toBase64(payload.docker_compose_raw);
+      payload.docker_compose_raw = toBase64(payload.docker_compose_raw as string);
+    }
+    // Coolify's PATCH /applications/{uuid} expects "domains" but GET returns "fqdn"
+    if (payload.fqdn) {
+      payload.domains = payload.fqdn;
+      delete payload.fqdn;
     }
     return this.request<Application>(`/applications/${uuid}`, {
       method: 'PATCH',
